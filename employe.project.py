@@ -154,21 +154,6 @@ def statistics():
         print("انحراف معیار وزن:", STD_weight)
 #############################################################################################
     
-def BMI_calculate():
-    if len(employees) == 0:
-        print("داده‌ای وجود ندارد.")
-    else:
-        for employee in employees:
-            height = employee["height"] / 100
-            weight = employee["weight"]
-            if height <= 0 or weight < 0:
-                print(f"داده نامعتبر برای {employee['name']}")
-                continue
-                
-            BMI = weight / (height ** 2)
-            print(f"نام: {employee['name']}")
-            print(f"شاخص توده بدنی: {BMI}")
-
 
 # print(40 * "*")
 # print("به برنامه خوش آمدید")
@@ -181,7 +166,6 @@ def BMI_calculate():
 # print("7. بیشترین وزن")
 # print("8. میانگین وزن")
 # print("9. آمار")
-# print("10. شاخص توده بدنی")
 # print("0. خروج")
 # while True:
 #     try:
@@ -207,8 +191,6 @@ def BMI_calculate():
 #         print(average_weight())
 #     elif choice == 9:
 #         print(statistics())
-#     elif choice == 10:
-#         print(BMI_calculate())
 #     elif choice == 0 :
 #         break
 # print("لیست کارمندان:", employees)
@@ -353,25 +335,6 @@ def statistics_gui():
 
 ###################################################################################
 
-def BMI_gui():
-    result.delete("1.0", tk.END)
-
-    if len(employees) == 0:
-        result.insert(tk.END, "داده‌ای وجود ندارد.")
-        return
-                                                                                 #BMI
-    for employee in employees:
-        height = employee["height"] / 100
-        weight = employee["weight"]
-
-        if height <= 0 or weight < 0:
-            continue
-
-        bmi = weight / (height ** 2)
-
-        result.insert(tk.END, "نام: " + employee["name"] + "\n")
-        result.insert(tk.END, "شاخص توده بدنی: " + str(bmi) + "\n\n")
- 
 
 ########################################################################################
 
@@ -433,9 +396,6 @@ tk.Button(root, text="میانگین وزن",
 
 tk.Button(root, text="آمار",
           font=FONT, command=statistics_gui).pack(pady=3)
-
-tk.Button(root, text="شاخص توده بدنی",
-          font=FONT, command=BMI_gui).pack(pady=3)
 
 ##############################################################################################
 
